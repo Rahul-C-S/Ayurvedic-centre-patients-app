@@ -1,4 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet Permission -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    
+    <!-- Network State (to check connectivity) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- Vibrate (for notifications) -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <!-- Wake Lock (to keep screen on during important operations) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
     <application
         android:label="ayurvedic_centre_patients_app"
         android:name="${applicationName}"
