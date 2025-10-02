@@ -7,28 +7,33 @@ import 'package:logger/logger.dart';
 
 class HttpService {
   final http.Client _client;
+  final Map<String, String> _headers;
 
-  HttpService({http.Client? client}) : _client = client ?? http.Client();
+  HttpService({http.Client? client})
+      : _client = client ?? http.Client(),
+        _headers = {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': 'application/json',
+        };
 
-  static Map<String, String> get defaultHeaders => {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'Accept': 'application/json',
-      };
+  /// Adds an authorization token to the headers.
+  void setAuthToken(String token) {
+    _headers['Authorization'] = 'Bearer $token';
+  }
+
+  /// Removes the authorization token from the headers.
+  void clearAuthToken() {
+    _headers.remove('Authorization');
+  }
 
   Future<ApiResponse<dynamic>> get(
     String url, {
     Map<String, String>? headers,
-    String? token,
   }) async {
     try {
       Log.info('GET Request: $url');
 
-      final requestHeaders = headers ?? Map<String, String>.from(defaultHeaders);
-
-      // Add token to headers if provided
-      if (token != null) {
-        requestHeaders['Authorization'] = 'Bearer $token';
-      }
+      final requestHeaders = headers ?? Map<String, String>.from(_headers);
 
       final response = await _client.get(
         Uri.parse(url),
@@ -46,18 +51,12 @@ class HttpService {
     String url, {
     Map<String, String>? headers,
     Map<String, String>? body,
-    String? token,
   }) async {
     try {
       Log.info('POST Request: $url');
       Log.debug('Body: $body');
 
-      final requestHeaders = headers ?? Map<String, String>.from(defaultHeaders);
-
-      // Add token to headers if provided
-      if (token != null) {
-        requestHeaders['Authorization'] = 'Bearer $token';
-      }
+      final requestHeaders = headers ?? Map<String, String>.from(_headers);
 
       final response = await _client.post(
         Uri.parse(url),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ayurvedic_centre_patients_app/config/routes/route_names.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/presentation/pages/login_page.dart';
 
 class RouterConfig {
   static GoRouter router({required bool isLoggedIn}) {
@@ -12,7 +13,7 @@ class RouterConfig {
           name: 'login',
           pageBuilder: (context, state) => MaterialPage(
             key: state.pageKey,
-            child: const Placeholder(), // Will be replaced with LoginPage
+            child: const LoginPage(),
           ),
         ),
         GoRoute(

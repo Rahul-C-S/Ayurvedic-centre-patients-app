@@ -4,4 +4,15 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:ayurvedic_centre_patients_app/core/services/api/http_service.dart';
 import 'package:ayurvedic_centre_patients_app/core/services/storage/secure_storage_service.dart';
 
+// Auth Feature
+import 'package:ayurvedic_centre_patients_app/core/common/cubits/auth/auth_cubit.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/data/data_sources/auth_remote_data_source.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/data/data_sources/auth_local_data_source.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/domain/use_cases/login.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/domain/use_cases/get_local_user.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/domain/use_cases/logout.dart';
+import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_bloc.dart';
+
 part 'injection_container_main.dart';

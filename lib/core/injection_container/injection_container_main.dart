@@ -1,20 +1,57 @@
 part of 'injection_container.dart';
 
-
 final sl = GetIt.instance;
 
 Future<void> init() async {
   // Core Services
-  sl.registerLazySingleton<http.Client>(() => http.Client());
-  sl.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage());
+  sl.registerFactory<http.Client>(() => http.Client());
+  sl.registerFactory<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(),
+  );
 
   sl.registerLazySingleton<HttpService>(() => HttpService(client: sl()));
-  sl.registerLazySingleton<SecureStorageService>(
+  sl.registerFactory<SecureStorageService>(
     () => SecureStorageService(storage: sl()),
   );
 
+  // Cubit (Global State)
+  sl.registerLazySingleton(() => AuthCubit());
+
   // Features will be registered here
-  // Auth feature dependencies
+  await _initAuth();
   // Patient List feature dependencies
   // Patient Registration feature dependencies
+}
+
+Future<void> _initAuth() async {
+  // Data Sources
+  sl.registerFactory<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(httpService: sl()),
+  );
+  sl.registerFactory<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(
+      storageService: sl(),
+      httpService: sl(),
+    ),
+  );
+
+  // Repository
+  sl.registerFactory<AuthRepository>(
+    () => AuthRepositoryImpl(remoteDataSource: sl(), localDataSource: sl()),
+  );
+
+  // Use Cases
+  sl.registerFactory(() => Login(sl()));
+  sl.registerFactory(() => GetLocalUser(sl()));
+  sl.registerFactory(() => Logout(sl()));
+
+  // BLoC
+  sl.registerLazySingleton(
+    () => AuthBloc(
+      login: sl(),
+      getLocalUser: sl(),
+      logout: sl(),
+      authCubit: sl(),
+    ),
+  );
 }
