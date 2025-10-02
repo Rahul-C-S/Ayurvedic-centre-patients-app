@@ -1,6 +1,7 @@
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_bloc.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/presentation/bloc/patient_registration_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -26,6 +27,7 @@ void main() async {
         BlocProvider(create: (_) => di.sl<AuthCubit>()),
         BlocProvider(create: (_) => di.sl<AuthBloc>()),
         BlocProvider(create: (_) => di.sl<PatientListBloc>()),
+        BlocProvider(create: (_) => di.sl<PatientRegistrationBloc>()),
       ],
       child: const MyApp(),
     ),

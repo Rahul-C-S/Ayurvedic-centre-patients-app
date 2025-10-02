@@ -1,4 +1,4 @@
-import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/entities/branch.dart';
+import 'package:ayurvedic_centre_patients_app/core/common/entities/branch.dart';
 
 class BranchModel extends Branch {
   const BranchModel({

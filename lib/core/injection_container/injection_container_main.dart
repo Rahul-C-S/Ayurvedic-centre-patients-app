@@ -20,7 +20,7 @@ Future<void> init() async {
   // Features will be registered here
   await _initAuth();
   await _initPatientList();
-  // Patient Registration feature dependencies
+  await _initPatientRegistration();
 }
 
 Future<void> _initAuth() async {
@@ -73,5 +73,31 @@ Future<void> _initPatientList() async {
   // BLoC
   sl.registerLazySingleton(
     () => PatientListBloc(fetchPatients: sl()),
+  );
+}
+
+Future<void> _initPatientRegistration() async {
+  // Data Sources
+  sl.registerFactory<PatientRegistrationRemoteDataSource>(
+    () => PatientRegistrationRemoteDataSourceImpl(httpService: sl()),
+  );
+
+  // Repository
+  sl.registerFactory<PatientRegistrationRepository>(
+    () => PatientRegistrationRepositoryImpl(remoteDataSource: sl()),
+  );
+
+  // Use Cases
+  sl.registerFactory(() => GetTreatments(sl()));
+  sl.registerFactory(() => GetBranches(sl()));
+  sl.registerFactory(() => RegisterPatient(sl()));
+
+  // BLoC
+  sl.registerLazySingleton(
+    () => PatientRegistrationBloc(
+      getTreatments: sl(),
+      getBranches: sl(),
+      registerPatient: sl(),
+    ),
   );
 }

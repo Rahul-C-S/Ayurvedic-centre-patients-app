@@ -1,4 +1,4 @@
-import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/entities/branch.dart';
+import 'package:ayurvedic_centre_patients_app/core/common/entities/branch.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/entities/patient_detail.dart';
 
 class Patient {

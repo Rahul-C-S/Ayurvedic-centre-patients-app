@@ -126,16 +126,21 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
 package_rename_config:
   android:
     app_name: "Ayurvedic Centre"
     package_name: "in.noviindus.ayurvediccentre"
-    override_old_package: "com.example.ayurvedic_centre_patients_app"
-    lang: "kotlin"
 
   ios:
     app_name: "Ayurvedic Centre"
-    bundle_name: "Ayurvedic Centre"
+    bundle_name: "in.noviindus.ayurvediccentre"
     package_name: "in.noviindus.ayurvediccentre"
 
 flutter_launcher_icons:

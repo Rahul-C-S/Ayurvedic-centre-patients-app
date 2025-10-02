@@ -22,4 +22,13 @@ import 'package:ayurvedic_centre_patients_app/features/patient_list/data/reposit
 import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/use_cases/fetch_patients.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_bloc.dart';
 
+// Patient Registration Feature
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/data/data_sources/patient_registration_remote_data_source.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/domain/repositories/patient_registration_repository.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/data/repositories/patient_registration_repository_impl.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/domain/use_cases/get_treatments.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/domain/use_cases/get_branches.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/domain/use_cases/register_patient.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/presentation/bloc/patient_registration_bloc.dart';
+
 part 'injection_container_main.dart';

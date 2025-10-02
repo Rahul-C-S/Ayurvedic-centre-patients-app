@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ayurvedic_centre_patients_app/config/routes/route_names.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/pages/login_page.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/pages/patient_list_page.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_registration/presentation/pages/patient_registration_page.dart';
 
 class RouterConfig {
   static GoRouter router({required bool isLoggedIn}) {
@@ -30,7 +31,7 @@ class RouterConfig {
           name: 'patientRegistration',
           pageBuilder: (context, state) => MaterialPage(
             key: state.pageKey,
-            child: const Placeholder(), // Will be replaced with PatientRegistrationPage
+            child: const PatientRegistrationPage(),
           ),
         ),
       ],

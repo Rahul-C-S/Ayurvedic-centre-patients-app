@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/entities/patient.dart';
-import 'package:ayurvedic_centre_patients_app/features/patient_list/data/models/branch_model.dart';
+import 'package:ayurvedic_centre_patients_app/core/common/models/branch_model.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/data/models/patient_detail_model.dart';
 
 class PatientModel extends Patient {

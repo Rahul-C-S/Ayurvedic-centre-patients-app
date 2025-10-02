@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ayurvedic_centre_patients_app/config/routes/route_names.dart';
 import 'package:ayurvedic_centre_patients_app/core/common/widgets/loading_widget.dart';
+import 'package:ayurvedic_centre_patients_app/core/common/widgets/common_app_bar.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/entities/patient.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_bloc.dart';
 import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_event.dart';
@@ -261,35 +262,9 @@ class _PatientListPageState extends State<PatientListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        automaticallyImplyLeading: false,
-        title: null,
-        actions: [
-          IconButton(
-            icon: Stack(
-              children: [
-                const Icon(Icons.notifications_outlined),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 8,
-                      minHeight: 8,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            onPressed: _showNotifications,
-          ),
-        ],
+      appBar: CommonAppBar(
+        showNotificationBadge: true,
+        onNotificationTap: _showNotifications,
       ),
       body: Column(
         children: [
