@@ -50,11 +50,13 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    final routerConfig = app_router.RouterConfig();
+
     return MaterialApp.router(
       title: 'Ayurvedic Centre',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      routerConfig: app_router.RouterConfig.router(isLoggedIn: false),
+      routerConfig: routerConfig.createRouter(),
     );
   }
 }
