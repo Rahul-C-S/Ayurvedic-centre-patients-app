@@ -150,7 +150,8 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#ffffff"
-  image: "assets/splash_screen.png"
+  image: "assets/logo.png"
+  fullscreen: true
   android_12:
-    image: "assets/splash_screen.png"
+    image: "assets/logo.png"
     color: "#ffffff"
