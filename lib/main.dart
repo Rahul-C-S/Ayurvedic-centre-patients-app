@@ -1,5 +1,6 @@
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_event.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -19,13 +20,16 @@ void main() async {
   // Initialize dependency injection
   await di.init();
 
-  runApp(MultiBlocProvider(
-    providers: [
-      BlocProvider(create: (_) => di.sl<AuthCubit>()),
-      BlocProvider(create: (_) => di.sl<AuthBloc>()),
-    ],
-    child: const MyApp(),
-  ));
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => di.sl<AuthCubit>()),
+        BlocProvider(create: (_) => di.sl<AuthBloc>()),
+        BlocProvider(create: (_) => di.sl<PatientListBloc>()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatefulWidget {
@@ -39,8 +43,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    // Check if user is logged in on app start
-    di.sl<AuthBloc>().add(AuthFetchLocalUser());
+    context.read<AuthBloc>().add(AuthFetchLocalUser());
   }
 
   @override

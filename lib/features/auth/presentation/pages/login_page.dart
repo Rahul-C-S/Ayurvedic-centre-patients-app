@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:ayurvedic_centre_patients_app/config/theme/app_colors.dart';
 import 'package:ayurvedic_centre_patients_app/config/routes/route_names.dart';
 import 'package:ayurvedic_centre_patients_app/core/common/widgets/loading_widget.dart';
-import 'package:ayurvedic_centre_patients_app/core/injection_container/injection_container.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_state.dart';
@@ -44,27 +43,25 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: BlocProvider(
-        create: (_) => sl<AuthBloc>(),
-        child: BlocConsumer<AuthBloc, AuthState>(
-          listener: (context, state) {
-            if (state is AuthSuccess) {
-              context.go(RouteNames.patientList);
-            } else if (state is AuthFailure) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.message),
-                  backgroundColor: AppColors.error,
-                ),
-              );
-            }
-          },
-          builder: (context, state) {
-            if (state is AuthLoading) {
-              return const LoadingWidget(message: 'Logging in...');
-            }
+      body: BlocConsumer<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state is AuthSuccess) {
+            context.go(RouteNames.patientList);
+          } else if (state is AuthFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: AppColors.error,
+              ),
+            );
+          }
+        },
+        builder: (context, state) {
+          if (state is AuthLoading) {
+            return const LoadingWidget(message: 'Logging in...');
+          }
 
-            return SingleChildScrollView(
+          return SingleChildScrollView(
               child: Column(
                 children: [
                   // Top Image Section
@@ -280,7 +277,6 @@ class _LoginPageState extends State<LoginPage> {
             );
           },
         ),
-      ),
     );
   }
 }

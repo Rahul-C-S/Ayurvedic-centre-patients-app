@@ -15,4 +15,11 @@ import 'package:ayurvedic_centre_patients_app/features/auth/domain/use_cases/get
 import 'package:ayurvedic_centre_patients_app/features/auth/domain/use_cases/logout.dart';
 import 'package:ayurvedic_centre_patients_app/features/auth/presentation/bloc/auth_bloc.dart';
 
+// Patient List Feature
+import 'package:ayurvedic_centre_patients_app/features/patient_list/data/data_sources/patient_remote_data_source.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/repositories/patient_repository.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_list/data/repositories/patient_repository_impl.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_list/domain/use_cases/fetch_patients.dart';
+import 'package:ayurvedic_centre_patients_app/features/patient_list/presentation/bloc/patient_list_bloc.dart';
+
 part 'injection_container_main.dart';
